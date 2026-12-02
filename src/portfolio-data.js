@@ -592,39 +592,39 @@ aegis.links.push(
 );
 aegis.images = [
   {
-    src: '/images/aegis-soc-dashboard.png',
-    label: t('SOC 대시보드 · 그래프', 'SOC Dashboard · Charts'),
-    alt: t(
-      'Aegis SOC 실시간 관제 대시보드 — 위험도 도넛(60건), 시간대별 보안 기록 흐름 그래프, 자동 차단 100건 및 카나리·디코이 상태',
-      'Aegis SOC live dashboard showing severity donut (60 events), time-series security chart, 100 auto-blocks, and canary/decoy status',
-    ),
-    caption: t(
-      'Aegis SOC 실시간 관제 대시보드 (1440×900 고화질 라이브 캡처). 위험도 도넛(60건) · 시간대별 보안 기록 흐름 그래프 · 누적 자동 차단 100건 · 카나리 및 디코이 상태.',
-      'Aegis SOC live dashboard (1440×900 lossless capture): severity donut (60 events), time-series security graph, 100 cumulative auto-blocks, and canary/decoy status.',
-    ),
-  },
-  {
     src: '/images/aegis-soc-alerts.jpg',
-    label: t('Midnight War Room · 실시간 경보', 'Midnight War Room · Live Alerts'),
+    label: t('실시간 경보 · 자동 상관분석', 'Live Alerts · Auto-Correlation'),
     alt: t(
-      'Aegis SOC Midnight War Room 실시간 교차 상관 사건 및 보안 경보 피드 (SQLi·탐침·허니팟 연계 탐지)',
-      'Aegis SOC Midnight War Room live cross-correlated incidents and alert feed',
+      'Aegis SOC Midnight War Room 실시간 공개 웹 자산 경보 및 자동 상관분석 사건 화면 (80.94.92.179, 85.155.14.61, 2.57.121.25 커널 EDL 선제 차단)',
+      'Aegis SOC Midnight War Room live public-asset alerts and auto-correlated incidents showing automated kernel EDL blocks',
     ),
     caption: t(
-      'Midnight War Room 실시간 경보·교차 상관 사건 화면 (1800×760). Wazuh·Dual-IDS·허니팟 이벤트를 상관 분석해 우선순위별로 실시간 표시합니다.',
-      'Midnight War Room live cross-correlated alerts (1800×760), prioritizing Wazuh, Dual-IDS, and honeypot events in real time.',
+      'Midnight War Room 실시간 경보·자동 상관분석 사건 화면 (2000×1180). Azure 허니팟 탐지 공격자를 Highpass 운영 서버 커널 방화벽(table inet aegis_edl)에 선제 차단한 실측 화면입니다.',
+      'Midnight War Room live alerts & linked incidents (2000×1180): external attackers caught on the Azure honeypot are automatically blocked in the Highpass kernel firewall (table inet aegis_edl).',
     ),
   },
   {
-    src: '/images/aegis-soc-deception.jpg',
-    label: t('Deception SOC · 자동 차단', 'Deception SOC · Auto-Block'),
+    src: '/images/aegis-soc-assets.jpg',
+    label: t('3단 운영 자산 · 통합 보안 상태', '3-Tier Assets · Integrated Status'),
     alt: t(
-      'Aegis Deception SOC 워치리스트 — 활성 차단 49건, 누적 차단 100건, AI 사건 브리핑 50건 현황',
-      'Aegis Deception SOC watchlist showing 49 active blocks, 100 cumulative blocks, and 50 AI briefings',
+      'Aegis SOC 실시간 공개 운영 자산 및 통합 보안 결과 — prod-highpass-01(HTTP 200 · 7/7), vm-aegis-honeypot(Outbound DENY), soc-wazuh-manager(Reverse Tunnel)',
+      'Aegis SOC integrated 3-tier asset status across prod-highpass-01, vm-aegis-honeypot, and soc-wazuh-manager',
     ),
     caption: t(
-      'Deception SOC 워치리스트 및 자율 차단 현황. 격리 허니팟 유입 공격자를 커널 EDL(nftables)로 자동 차단하고 Slow-Path AI 브리핑을 생성합니다.',
-      'Deception SOC watchlist & autonomous enforcement: honeypot attackers are blocked via kernel nftables EDL with asynchronous AI incident briefings.',
+      '실시간 공개 운영 자산·통합 보안 결과 (2000×1088). Azure 메인 운영 서버(7/7 Healthy · TLS D-89), 격리 허니팟(30초 Pull), 사설 Wazuh SIEM 역방향 터널 상태를 한 화면에서 관제합니다.',
+      'Integrated 3-tier live asset status (2000×1088): monitoring Azure Highpass production (7/7 Healthy, TLS D-89), isolated honeypot (30s Pull), and private Wazuh SIEM reverse tunnel.',
+    ),
+  },
+  {
+    src: '/images/aegis-soc-evidence.jpg',
+    label: t('실증 원장 · EV-LIVE 5/5', 'Verification Ledger · EV-LIVE 5/5'),
+    alt: t(
+      'Aegis SOC 실시간 운영 · 선제 방어 실증 원장 — EV-LIVE-01~05 5/5 VERIFIED, SHA-256 해시, CIS Ubuntu 24.04 SCA 50%→75% 증적',
+      'Aegis SOC Live Production Verification Ledger showing EV-LIVE-01 through EV-LIVE-05 5/5 VERIFIED',
+    ),
+    caption: t(
+      '실시간 운영·선제 방어 실증 원장 (2000×1115). Highpass HTTPS 가용성, 커널 EDL SHA-256 차단, SQLite TI 57개 공격자 IP, Wazuh 커스텀 룰 및 CIS 75% 하드닝 5/5 VERIFIED 기록입니다.',
+      'Live Production Verification Ledger (2000×1115): 5/5 VERIFIED proofs covering Highpass HTTPS, atomic EDL SHA-256, SQLite TI (57 attacker IPs), Wazuh custom rules, and CIS 75% hardening.',
     ),
   },
 ];
