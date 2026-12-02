@@ -1,0 +1,1157 @@
+:root {
+  --sky-top: #c4e1f4;
+  --sky-pale: #eaf4f9;
+  --sky-selected: #e6f1f6;
+  --ink: #233c4b;
+  --sepia: #243f4d;
+  --muted: #596d78;
+  --line: #d5dfe1;
+  --accent: #438b91;
+  --red: var(--accent);
+  --focus: #286578;
+}
+::selection {
+  background: #d1e7ee;
+  color: var(--ink);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline-color: var(--focus);
+}
+.site-header {
+  color: var(--ink);
+}
+.site-header nav a {
+  color: #546873;
+}
+.site-header nav a.is-active,
+.locale-switch button[aria-pressed='true'] {
+  background: var(--sky-selected);
+  color: var(--ink);
+}
+.hero-sticky {
+  isolation: isolate;
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-pale) 58%, var(--canvas));
+}
+.sky-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.sky-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(240, 248, 251, 0.12) 0%,
+    rgba(247, 249, 247, 0.2) 40%,
+    rgba(250, 248, 245, 0.55) 69%,
+    var(--canvas) 100%
+  );
+}
+.sky-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.88;
+  transform: scale(1.11);
+  will-change: transform;
+  animation: cloud-drift 46s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.sky-image[hidden] {
+  display: none;
+}
+[data-sky-running='true'] .sky-image {
+  animation: cloud-drift 46s ease-in-out infinite alternate !important;
+  animation-play-state: running !important;
+}
+@keyframes cloud-drift {
+  0% {
+    transform: scale(1.1) translate3d(-2.6%, 0.4%, 0);
+  }
+  50% {
+    transform: scale(1.13) translate3d(0.4%, -0.9%, 0);
+  }
+  100% {
+    transform: scale(1.15) translate3d(2.6%, -0.2%, 0);
+  }
+}
+.network-wrap {
+  z-index: 1;
+}
+.hero-copy > p {
+  color: #435e6c;
+}
+.wordmark-rule {
+  background: #8daab6;
+}
+.scroll-cue {
+  color: #496775;
+}
+.scroll-cue i {
+  background: linear-gradient(#617f89, transparent);
+}
+.scroll-cue i::before {
+  background: var(--accent);
+}
+.hero-sticky:not([data-sky-running='true']) .scroll-cue i::before {
+  animation-play-state: paused;
+}
+[data-still='true'] *,
+[data-still='true'] *::before,
+[data-still='true'] *::after {
+  animation-play-state: paused !important;
+}
+.project.is-open,
+.project:hover {
+  background: #fbfdfe;
+}
+.project-meta,
+.project-summary,
+.draft-note,
+.preview-caption {
+  color: #5b6f78;
+}
+.project-story p,
+.project-context p,
+.technology-detail li p {
+  color: #526873;
+}
+.network-hub,
+.project:hover .network-leaf,
+.project:focus-within .network-leaf,
+.project.is-open .network-leaf {
+  color: var(--accent);
+}
+.network-leaf::before {
+  background: #b5d3dc;
+}
+.tech-button[aria-pressed='true'] {
+  background: var(--sky-selected);
+  border-color: #92bccb;
+}
+.tech-button > div > span {
+  color: #5d707a;
+}
+.project-timeline {
+  border-color: #b4cdd3;
+}
+.project-timeline li::before {
+  background: var(--accent);
+}
+.project-timeline time,
+.actual-preview figcaption {
+  color: #5b7079;
+}
+.section-heading::after {
+  background: var(--line);
+}
+.actual-preview {
+  overflow: hidden;
+}
+.actual-preview img {
+  display: block;
+  border-color: #d2e0e5;
+  box-shadow: 0 8px 28px #263f4d08;
+}
+.actual-preview figcaption {
+  line-height: 1.7;
+}
+.contact-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(var(--canvas), #edf5f7 65%, var(--canvas));
+}
+.contact-section > .container {
+  position: relative;
+  z-index: 1;
+}
+.contact-section .sky-layer {
+  opacity: 0.25;
+}
+.contact-section .sky-image {
+  object-position: 80% 65%;
+}
+.contact-section .sky-layer::after {
+  background: linear-gradient(var(--canvas), #faf8f533 35%, #faf8f5a0 70%, var(--canvas));
+}
+.contact-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: #dce5e6;
+}
+.contact-card input,
+.contact-card textarea {
+  color: var(--ink);
+  background: #fff;
+}
+.contact-bottom p,
+#contact-status {
+  color: #526873;
+}
+.send-button {
+  background: var(--ink);
+}
+.send-button:hover {
+  background: #315868;
+}
+/* Explicit development preview only; production never sets this flag true. */
+[data-motion-preview='true'] .sky-image {
+  animation: cloud-drift 80s ease-in-out infinite alternate !important;
+  animation-play-state: paused !important;
+}
+[data-motion-preview='true'] [data-sky-running='true'] .sky-image {
+  animation-play-state: running !important;
+}
+[data-still='true'] .sky-image {
+  animation: none !important;
+}
+@media (max-width: 600px) {
+  /* Preserve natural cloud proportions and favor the left cloud bank on phones. */
+  .hero-sticky .sky-image {
+    object-fit: cover;
+    object-position: 24% center;
+    opacity: 0.82;
+  }
+  .hero-sticky .sky-layer::after {
+    background: linear-gradient(180deg, #eef7fc14, #f2f6f34d 45%, #faf8f5a6 72%, var(--canvas));
+  }
+  .hero-copy > p {
+    color: #435e6c;
+  }
+  .actual-preview figcaption {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================================================
+   1. HEADER CONTROLS & DUAL OPS MODE (CLOUD vs. SOC NIGHT OPS)
+   ========================================================================== */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ops-mode-button,
+.cli-trigger-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  backdrop-filter: blur(8px);
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.ops-mode-button:hover,
+.cli-trigger-button:hover {
+  background: var(--sky-selected);
+  border-color: var(--accent);
+}
+
+.ops-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2eb886;
+  box-shadow: 0 0 6px #2eb886aa;
+}
+
+.ops-mode-button[aria-pressed='true'] .ops-dot {
+  background: #00e5ff;
+  box-shadow: 0 0 9px #00e5ff;
+}
+
+/* ==========================================================================
+   2. HERO WIRESHARK PACKET CAPTURE HUD
+   ========================================================================== */
+.hero-packet-hud {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(58px, 8vh, 88px);
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(92vw, 760px);
+  padding: 6px 10px 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(67, 139, 145, 0.28);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink);
+  box-shadow: 0 6px 24px rgba(35, 60, 75, 0.07);
+  transition:
+    border-color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    background 0.25s var(--ease);
+}
+
+.hero-packet-hud.is-pulsing {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(67, 139, 145, 0.18);
+}
+
+.hud-iface {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--sky-selected);
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hud-trace {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.hud-mitigate-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(67, 139, 145, 0.38);
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  white-space: nowrap;
+  transition:
+    background 0.18s var(--ease),
+    color 0.18s var(--ease);
+}
+
+.hud-mitigate-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ==========================================================================
+   3. INTERACTIVE ARCHITECTURE BLUEPRINT 2.0 & PROJECT BEACON PILLS
+   ========================================================================== */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px rgba(67, 139, 145, 0.55);
+  flex: none;
+}
+
+.project-beacon-pill {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(67, 139, 145, 0.25);
+  background: rgba(67, 139, 145, 0.07);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+@keyframes teleport-flash {
+  0% {
+    box-shadow: inset 0 0 0 2px var(--accent), 0 0 24px rgba(0, 229, 255, 0.28);
+  }
+  100% {
+    box-shadow: inset 0 0 0 0 transparent, 0 0 0 transparent;
+  }
+}
+
+.project.is-teleported {
+  animation: teleport-flash 1.6s ease-out;
+}
+
+.arch-blueprint {
+  grid-column: 1 / -1;
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid #c9dce2;
+  background-color: #f6fafc;
+  background-image:
+    linear-gradient(to right, rgba(67, 139, 145, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(67, 139, 145, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.blueprint-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.blueprint-header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.blueprint-title {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.blueprint-beacon {
+  color: var(--muted);
+}
+
+.bp-pulse-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(67, 139, 145, 0.36);
+  background: rgba(255, 255, 255, 0.8);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+  transition:
+    background 0.18s var(--ease),
+    color 0.18s var(--ease);
+}
+
+.bp-pulse-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Symmetric 4-card + 3-connector grid so all 4 node cards share identical width */
+.blueprint-flow {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) auto
+    minmax(0, 1fr) auto
+    minmax(0, 1fr) auto
+    minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.blueprint-node {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  border-radius: 12px;
+  border: 1px solid #cddde2;
+  background: rgba(255, 255, 255, 0.92);
+  text-align: left;
+  transition:
+    border-color 0.18s var(--ease),
+    transform 0.18s var(--ease),
+    box-shadow 0.18s var(--ease),
+    background 0.18s var(--ease);
+}
+
+.blueprint-node:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.blueprint-node.is-active-path {
+  border-color: rgba(67, 139, 145, 0.65);
+  background: #fbfdfe;
+}
+
+.blueprint-node.is-selected {
+  border-color: var(--accent);
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(67, 139, 145, 0.16);
+}
+
+.bp-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+}
+
+.bp-tier {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.bp-hop {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.bp-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.bp-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.blueprint-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 2px;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0.55;
+  transition: opacity 0.2s var(--ease);
+}
+
+.blueprint-connector.is-active-edge {
+  opacity: 1;
+}
+
+.connector-proto {
+  max-width: 82px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bp-stream-svg {
+  width: 44px;
+  height: 14px;
+  overflow: visible;
+}
+
+.bp-line-base {
+  stroke: rgba(67, 139, 145, 0.26);
+  stroke-width: 1.4;
+}
+
+.bp-line-stream {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 5;
+  animation: packet-march 1.1s linear infinite;
+}
+
+.bp-arrow-head {
+  fill: var(--accent);
+}
+
+@keyframes packet-march {
+  from {
+    stroke-dashoffset: 10;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.blueprint-inspector {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #c5d8de;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.inspector-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--sky-selected);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.blueprint-inspector p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   3B. ARCHITECT SPEC CARDS (#stack) & SECURITY POSTURE MATRIX (#about)
+   ========================================================================== */
+.principle-card {
+  padding: 22px 24px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.78);
+  transition:
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.principle-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.principle-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.principle-spec {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--sky-selected);
+}
+
+.posture-matrix {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.posture-matrix > div {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.posture-matrix dt {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.posture-matrix dd {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   4. CONTACT TLS 1.3 HANDSHAKE BAR & CRYPTO SHA-256 SIGNER
+   ========================================================================== */
+.tls-handshake-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid #d5e3e7;
+  background: #f4f9fb;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.tls-badge {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--sky-selected);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#contact-form[data-tls='established'] .tls-handshake-bar {
+  border-color: rgba(46, 184, 134, 0.4);
+  background: rgba(46, 184, 134, 0.07);
+}
+
+#contact-form[data-tls='established'] .tls-badge {
+  background: rgba(46, 184, 134, 0.18);
+  color: #167956;
+}
+
+.crypto-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.crypto-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.copy-packet-button {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #f7fafb;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
+  transition:
+    border-color 0.18s var(--ease),
+    background 0.18s var(--ease);
+}
+
+.copy-packet-button:hover {
+  border-color: var(--accent);
+  background: var(--sky-selected);
+}
+
+.footer-cli-hint {
+  border: 0;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.footer-cli-hint:hover {
+  color: var(--ink);
+  background: var(--sky-selected);
+}
+
+/* ==========================================================================
+   5. ENGINEER CLI COMMAND PALETTE MODAL (/ OR CTRL+K)
+   ========================================================================== */
+.cli-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(9, 18, 26, 0.62);
+  backdrop-filter: blur(6px);
+}
+
+.cli-backdrop[hidden] {
+  display: none !important;
+}
+
+.cli-window {
+  width: min(100%, 680px);
+  border-radius: 16px;
+  border: 1px solid rgba(0, 229, 255, 0.32);
+  background: #09131c;
+  color: #d9f3ff;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  font-family: var(--mono);
+}
+
+.cli-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  border-bottom: 1px solid #182c3c;
+  background: #0d1b27;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.cli-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cli-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00e5ff;
+  box-shadow: 0 0 8px #00e5ff;
+}
+
+.cli-close {
+  border: 1px solid #243e52;
+  background: transparent;
+  color: #8cb0c5;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.cli-close:hover {
+  color: #fff;
+  border-color: #00e5ff;
+}
+
+.cli-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #142634;
+  background: #0b1722;
+}
+
+.cli-chips button {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid #1f394d;
+  background: #102130;
+  color: #9ad9ec;
+  font-size: 11px;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.cli-chips button:hover {
+  border-color: #00e5ff;
+  color: #fff;
+}
+
+.cli-output {
+  height: 230px;
+  overflow-y: auto;
+  padding: 14px 16px;
+  font-size: 12px;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cli-line {
+  word-break: break-word;
+}
+
+.cli-cmd {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.cli-system {
+  color: #00e5ff;
+}
+
+.cli-success {
+  color: #5ce6b5;
+}
+
+.cli-error {
+  color: #ff6b8b;
+}
+
+.cli-muted {
+  color: #7c9db0;
+}
+
+.cli-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid #182c3c;
+  background: #0d1b27;
+}
+
+.cli-prompt {
+  color: #00e5ff;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#cli-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 12px;
+  outline: none;
+}
+
+/* ==========================================================================
+   6. DEFCON SOC NIGHT OPS THEME OVERRIDES ([data-ops-mode='soc'])
+   ========================================================================== */
+[data-ops-mode='soc'] {
+  --canvas: #070d14;
+  --paper: #0c1622;
+  --ink: #e3f2fa;
+  --sepia: #c8e6f5;
+  --muted: #84a4b8;
+  --line: #192d3e;
+  --accent: #00e5ff;
+  --red: #00e5ff;
+  --focus: #00e5ff;
+  --sky-top: #040911;
+  --sky-pale: #091420;
+  --sky-selected: #13283a;
+}
+
+[data-ops-mode='soc'] .site-header.is-scrolled {
+  background: rgba(7, 13, 20, 0.86);
+  border-bottom-color: #162938;
+}
+
+[data-ops-mode='soc'] .clock-block {
+  border-left-color: #1e3547;
+  color: #84a4b8;
+}
+
+[data-ops-mode='soc'] .locale-switch {
+  border-color: #1e3547;
+}
+
+[data-ops-mode='soc'] .site-header nav a {
+  color: #8caac0;
+}
+
+[data-ops-mode='soc'] .site-header nav a.is-active,
+[data-ops-mode='soc'] .locale-switch button[aria-pressed='true'] {
+  background: #13293b;
+  color: #00e5ff;
+}
+
+[data-ops-mode='soc'] .ops-mode-button,
+[data-ops-mode='soc'] .cli-trigger-button {
+  background: rgba(13, 25, 38, 0.85);
+  border-color: #214056;
+  color: #d6f4ff;
+}
+
+[data-ops-mode='soc'] .sky-image {
+  filter: brightness(0.2) contrast(1.3) saturate(0.65) hue-rotate(12deg);
+}
+
+[data-ops-mode='soc'] .sky-layer::after {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 13, 22, 0.35) 0%,
+    rgba(7, 15, 24, 0.55) 45%,
+    var(--canvas) 100%
+  );
+}
+
+[data-ops-mode='soc'] .hero-copy > p,
+[data-ops-mode='soc'] .scroll-cue {
+  color: #9ec0d4;
+}
+
+[data-ops-mode='soc'] .hero-packet-hud {
+  background: rgba(9, 19, 30, 0.86);
+  border-color: rgba(0, 229, 255, 0.38);
+  color: #dbf6ff;
+}
+
+[data-ops-mode='soc'] .project-list {
+  background: #0a141f;
+  border-color: #1a3042;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
+}
+
+[data-ops-mode='soc'] .project-toggle:hover,
+[data-ops-mode='soc'] .project.is-open,
+[data-ops-mode='soc'] .project:hover {
+  background: #0e1b29;
+}
+
+[data-ops-mode='soc'] .project-beacon-pill {
+  background: rgba(0, 229, 255, 0.1);
+  border-color: rgba(0, 229, 255, 0.32);
+  color: #00e5ff;
+}
+
+[data-ops-mode='soc'] .status-dot {
+  background: #00e5ff;
+  box-shadow: 0 0 8px #00e5ff;
+}
+
+[data-ops-mode='soc'] .project-meta,
+[data-ops-mode='soc'] .project-summary,
+[data-ops-mode='soc'] .project-story p,
+[data-ops-mode='soc'] .project-context p,
+[data-ops-mode='soc'] .project-tech-list button {
+  color: #9dc0d4;
+}
+
+[data-ops-mode='soc'] .arch-blueprint {
+  background-color: #09131e;
+  border-color: #1c3548;
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+}
+
+[data-ops-mode='soc'] .bp-pulse-btn {
+  background: #0e1e2f;
+  border-color: rgba(0, 229, 255, 0.4);
+  color: #00e5ff;
+}
+
+[data-ops-mode='soc'] .bp-pulse-btn:hover {
+  background: #00e5ff;
+  color: #041019;
+}
+
+[data-ops-mode='soc'] .blueprint-node {
+  background: #0d1a27;
+  border-color: #1e384d;
+}
+
+[data-ops-mode='soc'] .blueprint-node.is-active-path {
+  background: #102132;
+  border-color: rgba(0, 229, 255, 0.55);
+}
+
+[data-ops-mode='soc'] .blueprint-node.is-selected {
+  background: #14293e;
+  border-color: #00e5ff;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.18);
+}
+
+[data-ops-mode='soc'] .bp-line-base {
+  stroke: rgba(0, 229, 255, 0.25);
+}
+
+[data-ops-mode='soc'] .blueprint-inspector {
+  border-top-color: #1e384d;
+}
+
+[data-ops-mode='soc'] .principle-card,
+[data-ops-mode='soc'] .posture-matrix > div {
+  background: #0b1622;
+  border-color: #1b3246;
+}
+
+[data-ops-mode='soc'] .tech-button,
+[data-ops-mode='soc'] .technology-detail {
+  background: #0b1520;
+  border-color: #1b3144;
+}
+
+[data-ops-mode='soc'] .tech-button[aria-pressed='true'] {
+  background: #122638;
+  border-color: #00e5ff;
+}
+
+[data-ops-mode='soc'] .contact-section {
+  background: linear-gradient(var(--canvas), #0a1624 65%, var(--canvas));
+}
+
+[data-ops-mode='soc'] .contact-card {
+  background: rgba(11, 21, 33, 0.94);
+  border-color: #1d3549;
+}
+
+[data-ops-mode='soc'] .contact-card input,
+[data-ops-mode='soc'] .contact-card textarea {
+  background: #08111b;
+  border-color: #1f394e;
+  color: #e3f2fa;
+}
+
+[data-ops-mode='soc'] .tls-handshake-bar,
+[data-ops-mode='soc'] .copy-packet-button {
+  background: #091420;
+  border-color: #1e384d;
+  color: #b7d8eb;
+}
+
+[data-ops-mode='soc'] .send-button {
+  background: #00b8d4;
+  color: #041019;
+  font-weight: 600;
+}
+
+[data-ops-mode='soc'] .send-button:hover {
+  background: #00e5ff;
+}
+
+@media (max-width: 860px) {
+  .blueprint-flow {
+    grid-template-columns: 1fr;
+  }
+  .blueprint-connector {
+    flex-direction: row;
+    gap: 8px;
+    padding: 4px 0;
+  }
+  .project-beacon-pill {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-packet-hud {
+    bottom: 66px;
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+  .hud-iface {
+    display: none;
+  }
+  .cli-prompt {
+    display: none;
+  }
+}
+
