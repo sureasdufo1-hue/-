@@ -592,6 +592,18 @@ aegis.links.push(
 );
 aegis.images = [
   {
+    src: '/images/aegis-soc-dashboard.jpg',
+    label: t('SOC 대시보드 · 도넛 & 흐름 그래프', 'SOC Dashboard · Donut & Timeline'),
+    alt: t(
+      'Aegis SOC Midnight War Room 다크 모드 실시간 대시보드 — 위험도 요약 원형 도넛(60건), 최근 15분 시간대별 보안 기록 흐름 그래프, 최근 차단 IP(80.94.92.179) 및 실시간 로그',
+      'Aegis SOC Midnight War Room dark-mode dashboard showing severity donut (60 events), 15-minute timeline chart, recent blocked IP (80.94.92.179), and live event stream',
+    ),
+    caption: t(
+      'Midnight War Room 다크 모드 SOC 대시보드 (1832×1004). 위험도 요약 원형 도넛(60건) · 최근 15분 시간대별 흐름 그래프 · 차단 이력 100건(최근 차단 80.94.92.179)과 실시간 수집 로그를 한눈에 관제합니다.',
+      'Midnight War Room dark-mode SOC dashboard (1832×1004): severity donut (60 events), 15-minute timeline graph, 100 cumulative blocks (latest 80.94.92.179), and live log stream.',
+    ),
+  },
+  {
     src: '/images/aegis-soc-alerts.jpg',
     label: t('실시간 경보 · 자동 상관분석', 'Live Alerts · Auto-Correlation'),
     alt: t(
@@ -613,18 +625,6 @@ aegis.images = [
     caption: t(
       '실시간 공개 운영 자산·통합 보안 결과 (2000×1088). Azure 메인 운영 서버(7/7 Healthy · TLS D-89), 격리 허니팟(30초 Pull), 사설 Wazuh SIEM 역방향 터널 상태를 한 화면에서 관제합니다.',
       'Integrated 3-tier live asset status (2000×1088): monitoring Azure Highpass production (7/7 Healthy, TLS D-89), isolated honeypot (30s Pull), and private Wazuh SIEM reverse tunnel.',
-    ),
-  },
-  {
-    src: '/images/aegis-soc-evidence.jpg',
-    label: t('실증 원장 · EV-LIVE 5/5', 'Verification Ledger · EV-LIVE 5/5'),
-    alt: t(
-      'Aegis SOC 실시간 운영 · 선제 방어 실증 원장 — EV-LIVE-01~05 5/5 VERIFIED, SHA-256 해시, CIS Ubuntu 24.04 SCA 50%→75% 증적',
-      'Aegis SOC Live Production Verification Ledger showing EV-LIVE-01 through EV-LIVE-05 5/5 VERIFIED',
-    ),
-    caption: t(
-      '실시간 운영·선제 방어 실증 원장 (2000×1115). Highpass HTTPS 가용성, 커널 EDL SHA-256 차단, SQLite TI 57개 공격자 IP, Wazuh 커스텀 룰 및 CIS 75% 하드닝 5/5 VERIFIED 기록입니다.',
-      'Live Production Verification Ledger (2000×1115): 5/5 VERIFIED proofs covering Highpass HTTPS, atomic EDL SHA-256, SQLite TI (57 attacker IPs), Wazuh custom rules, and CIS 75% hardening.',
     ),
   },
 ];
