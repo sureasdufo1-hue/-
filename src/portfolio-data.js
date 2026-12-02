@@ -590,17 +590,45 @@ aegis.links.push(
     external: true,
   },
 );
-aegis.image = {
-  src: '/images/aegis-soc-dashboard.jpg',
-  alt: t(
-    'Aegis SOC Midnight War Room 실시간 대시보드 — 위험도 도넛(60건), KST 분 단위 시간대별 보안 기록 흐름 그래프, 최근 차단 IP(80.94.92.179) 및 실시간 로그',
-    'Aegis SOC Midnight War Room live dashboard showing severity donut (60 events), minute-by-minute KST security timeline chart, recent blocked IP (80.94.92.179), and live event stream',
-  ),
-  caption: t(
-    'Aegis SOC Midnight War Room 라이브 캡처 (포트폴리오 19쪽 · 2026-12-02 15:59 KST). 위험도 도넛(60건) · 분 단위 시간대별 흐름 그래프 · 외부 공격자 80.94.92.179 차단 및 실시간 로그 스트림.',
-    'Aegis SOC Midnight War Room live capture (Portfolio p.19 · Dec 2, 2026 15:59 KST): severity donut (60 events), minute-level KST timeline graph, blocked attacker 80.94.92.179, and live log stream.',
-  ),
-};
+aegis.images = [
+  {
+    src: '/images/aegis-soc-dashboard.png',
+    label: t('SOC 대시보드 · 그래프', 'SOC Dashboard · Charts'),
+    alt: t(
+      'Aegis SOC 실시간 관제 대시보드 — 위험도 도넛(60건), 시간대별 보안 기록 흐름 그래프, 자동 차단 100건 및 카나리·디코이 상태',
+      'Aegis SOC live dashboard showing severity donut (60 events), time-series security chart, 100 auto-blocks, and canary/decoy status',
+    ),
+    caption: t(
+      'Aegis SOC 실시간 관제 대시보드 (1440×900 고화질 라이브 캡처). 위험도 도넛(60건) · 시간대별 보안 기록 흐름 그래프 · 누적 자동 차단 100건 · 카나리 및 디코이 상태.',
+      'Aegis SOC live dashboard (1440×900 lossless capture): severity donut (60 events), time-series security graph, 100 cumulative auto-blocks, and canary/decoy status.',
+    ),
+  },
+  {
+    src: '/images/aegis-soc-alerts.jpg',
+    label: t('Midnight War Room · 실시간 경보', 'Midnight War Room · Live Alerts'),
+    alt: t(
+      'Aegis SOC Midnight War Room 실시간 교차 상관 사건 및 보안 경보 피드 (SQLi·탐침·허니팟 연계 탐지)',
+      'Aegis SOC Midnight War Room live cross-correlated incidents and alert feed',
+    ),
+    caption: t(
+      'Midnight War Room 실시간 경보·교차 상관 사건 화면 (1800×760). Wazuh·Dual-IDS·허니팟 이벤트를 상관 분석해 우선순위별로 실시간 표시합니다.',
+      'Midnight War Room live cross-correlated alerts (1800×760), prioritizing Wazuh, Dual-IDS, and honeypot events in real time.',
+    ),
+  },
+  {
+    src: '/images/aegis-soc-deception.jpg',
+    label: t('Deception SOC · 자동 차단', 'Deception SOC · Auto-Block'),
+    alt: t(
+      'Aegis Deception SOC 워치리스트 — 활성 차단 49건, 누적 차단 100건, AI 사건 브리핑 50건 현황',
+      'Aegis Deception SOC watchlist showing 49 active blocks, 100 cumulative blocks, and 50 AI briefings',
+    ),
+    caption: t(
+      'Deception SOC 워치리스트 및 자율 차단 현황. 격리 허니팟 유입 공격자를 커널 EDL(nftables)로 자동 차단하고 Slow-Path AI 브리핑을 생성합니다.',
+      'Deception SOC watchlist & autonomous enforcement: honeypot attackers are blocked via kernel nftables EDL with asynchronous AI incident briefings.',
+    ),
+  },
+];
+aegis.image = aegis.images[0];
 const infra = projects.find((project) => project.id === 'infrastructure');
 infra.links.push(
   {
@@ -614,17 +642,45 @@ infra.links.push(
     external: true,
   },
 );
-infra.image = {
-  src: '/images/infra-topology.png',
-  alt: t(
-    'DMZ·VLAN 네트워크 보안 인프라 장비 배치와 통신 경로 구성도 (TrusGuard 50B, WAPPLES-4600, Cisco C3650, WEB·DB·LOG·ELK)',
-    'DMZ/VLAN network security infrastructure topology diagram (TrusGuard 50B, WAPPLES-4600, Cisco C3650, WEB/DB/LOG/ELK)',
-  ),
-  caption: t(
-    '실제 구축 구성도 (최종 증적 PDF 20쪽 · 2026-11-23). TrusGuard 50B · Cisco C3650 L2/L3 · DMZ WEB · VLAN 30 DB/LOG·ELK · SPAN 및 별도 WAF(WAPPLES-4600) 확장 위치.',
-    'Actual build topology (Final evidence PDF p.20 · Nov 23, 2026): TrusGuard 50B, Cisco C3650 L2/L3, DMZ WEB, VLAN 30 DB/LOG·ELK, SPAN, and WAPPLES-4600 WAF placement.',
-  ),
-};
+infra.images = [
+  {
+    src: '/images/infra-topology.png',
+    label: t('네트워크 · 보안 구성도', 'Network · Security Topology'),
+    alt: t(
+      'DMZ·VLAN 네트워크 보안 인프라 장비 배치와 통신 경로 구성도 (TrusGuard 50B, WAPPLES-4600, Cisco C3650, WEB·DB·LOG·ELK)',
+      'DMZ/VLAN network security infrastructure topology diagram (TrusGuard 50B, WAPPLES-4600, Cisco C3650, WEB/DB/LOG/ELK)',
+    ),
+    caption: t(
+      '실제 구축 구성도 (최종 증적 PDF 20쪽 · 2026-11-23). TrusGuard 50B · Cisco C3650 L2/L3 · DMZ WEB · VLAN 30 DB/LOG·ELK · SPAN 및 별도 WAF(WAPPLES-4600) 확장 위치.',
+      'Actual build topology (Final evidence PDF p.20 · Nov 23, 2026): TrusGuard 50B, Cisco C3650 L2/L3, DMZ WEB, VLAN 30 DB/LOG·ELK, SPAN, and WAPPLES-4600 WAF placement.',
+    ),
+  },
+  {
+    src: '/images/infra-cisco-switch.png',
+    label: t('Cisco C3650 · L2/L3 실장비', 'Cisco C3650 · L2/L3 Hardware'),
+    alt: t(
+      'Cisco Catalyst 3650 L2 스위치 2대 및 L3 스위치 1대 실장비 구성과 VLAN 10·20·30 역할표',
+      'Cisco Catalyst 3650 two L2 switches and one L3 switch hardware setup and VLAN 10/20/30 role table',
+    ),
+    caption: t(
+      'Cisco Catalyst 3650 실장비 구성 (최종 증적 PDF 25쪽). L2 스위치 2대(VLAN 10·20·30 단말·서버 분리)와 L3 스위치 1대(SVI 게이트웨이 · FW .40.1 경로 · 미러링) 역할 분담.',
+      'Cisco Catalyst 3650 physical switch architecture (PDF p.25): two L2 access switches (VLAN 10/20/30) and one L3 core switch handling SVI routing, firewall uplink, and SPAN.',
+    ),
+  },
+  {
+    src: '/images/infra-elk-kibana.png',
+    label: t('ELK · Kibana 중앙 로그 관제', 'ELK · Kibana Central Logging'),
+    alt: t(
+      'ELK Kibana Data View(logs-*) 및 보안 관제 대시보드 목록 실증 화면',
+      'ELK Kibana Data View (logs-*) and central security dashboard list verification screen',
+    ),
+    caption: t(
+      '중앙 로그 분석 ELK · Kibana 실증 화면 (최종 증적 PDF 125쪽). RAID-1 중앙 로그 서버에 수집된 약 2만 4천 건의 장비·서버 이벤트를 Data View와 대시보드로 추적합니다.',
+      'Central ELK/Kibana verification screen (PDF p.125): tracking ~24,800 firewall, switch, and server events stored on RAID-1 via unified Data Views and dashboards.',
+    ),
+  },
+];
+infra.image = infra.images[0];
 const mediq = projects.find((project) => project.id === 'mediq');
 mediq.links.push(
   {
@@ -638,17 +694,45 @@ mediq.links.push(
     external: true,
   },
 );
-mediq.image = {
-  src: '/images/mediq-architecture.png',
-  alt: t(
-    'Medi Q 동의·권한 관리와 병원 간 영상 전달 경로 구성도 (환자 · Entra ID · Control API · PostgreSQL · Key Vault · 병원 A/B PACS)',
-    'Medi Q consent, authorization, and inter-hospital imaging delivery architecture diagram',
-  ),
-  caption: t(
-    '실제 구축 구성도 (Medi Q 최종 보고서 15쪽 · 2026-11-23). 상단의 동의·권한 확인과 하단의 WireGuard·mTLS 기반 병원 간 영상 전달 경로.',
-    'Actual architecture diagram (Medi Q final report p.15 · Nov 23, 2026) showing consent/authorization control and WireGuard/mTLS inter-hospital imaging delivery.',
-  ),
-};
+mediq.images = [
+  {
+    src: '/images/mediq-architecture.png',
+    label: t('동의 · 영상 전달 구성도', 'Consent · Delivery Architecture'),
+    alt: t(
+      'Medi Q 동의·권한 관리와 병원 간 영상 전달 경로 구성도 (환자 · Entra ID · Control API · PostgreSQL · Key Vault · 병원 A/B PACS)',
+      'Medi Q consent, authorization, and inter-hospital imaging delivery architecture diagram',
+    ),
+    caption: t(
+      '실제 구축 구성도 (Medi Q 최종 보고서 15쪽 · 2026-11-23). 상단의 동의·권한 확인과 하단의 WireGuard·mTLS 기반 병원 간 영상 전달 경로.',
+      'Actual architecture diagram (Medi Q final report p.15 · Nov 23, 2026) showing consent/authorization control and WireGuard/mTLS inter-hospital imaging delivery.',
+    ),
+  },
+  {
+    src: '/images/mediq-qr-intake.png',
+    label: t('환자 QR 발급 · 의료진 접수', 'Patient QR · Clinician Intake'),
+    alt: t(
+      'Medi Q 환자 건강지갑 일회용 QR 발급 화면과 의료진 QR 접수·서버 동의 검증 화면',
+      'Medi Q patient wallet one-time QR issuance and clinician QR intake verification UI',
+    ),
+    caption: t(
+      '환자 일회용 QR 발급 및 의료진 접수 화면 (최종 보고서 21쪽). QR에는 영상이나 권한이 아닌 접수 참조값만 담아 서버가 동의 상태·소속 병원·범위를 재검증합니다.',
+      'Patient one-time QR ticket & clinician intake UI (Report p.21): QR holds only a reference ID while the server re-verifies consent, hospital, and exam scope.',
+    ),
+  },
+  {
+    src: '/images/mediq-soc-report.png',
+    label: t('보안 관제실 · 사건 보고서', 'SOC Console · Incident Report'),
+    alt: t(
+      'Medi Q 보안 관제실 상황판(접근 결과 도넛·시간별 신호) 및 선택 사건·기간 PDF 보고서 화면',
+      'Medi Q security operations console and incident/period PDF report with charts',
+    ),
+    caption: t(
+      'Medi Q 보안 관제실과 사건·기간 보고서 (최종 보고서 25쪽). 접근 허용·거부 분포 도넛 그래프와 거부 사유 집계(토큰 만료 등)를 보고서 PDF로 출력합니다.',
+      'Medi Q security console & incident report (Report p.25): visualizing allow/deny distributions and denial reasons with one-click PDF export.',
+    ),
+  },
+];
+mediq.image = mediq.images[0];
 
 const projectBlueprints = {
   aegis: {

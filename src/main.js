@@ -165,6 +165,52 @@ function projectBlueprint(project) {
   );
 }
 
+function projectGallery(project) {
+  const slides = project.images?.length ? project.images : project.image ? [project.image] : [];
+  if (!slides.length) return '';
+  const first = slides[0];
+  const total = String(slides.length).padStart(2, '0');
+  const thumbs =
+    slides.length > 1
+      ? `<div class="gallery-thumbs" role="tablist" aria-label="${escape(project.title)} screenshots">` +
+        slides
+          .map(
+            (slide, idx) =>
+              `<button type="button" class="gallery-thumb${idx === 0 ? ' is-active' : ''}" role="tab" aria-selected="${idx === 0}" data-gallery-project="${project.id}" data-gallery-index="${idx}">` +
+              `<span class="gallery-thumb-frame"><img src="${escape(slide.src)}" alt="" loading="lazy" decoding="async" /></span>` +
+              `<span class="gallery-thumb-meta"><span class="gallery-thumb-num">${String(idx + 1).padStart(2, '0')}</span><span class="gallery-thumb-label">${tx(slide.label || local(`화면 ${idx + 1}`, `Screen ${idx + 1}`))}</span></span>` +
+              `</button>`,
+          )
+          .join('') +
+        `</div>`
+      : '';
+  const navBtns =
+    slides.length > 1
+      ? `<div class="gallery-stage-controls">` +
+        `<button type="button" class="gallery-nav-btn" data-gallery-step="-1" data-gallery-target="${project.id}" aria-label="Previous screenshot">‹</button>` +
+        `<button type="button" class="gallery-nav-btn" data-gallery-step="1" data-gallery-target="${project.id}" aria-label="Next screenshot">›</button>` +
+        `</div>`
+      : '';
+  return (
+    `<div class="project-gallery" data-gallery="${project.id}" data-active-index="0">` +
+    `<figure class="actual-preview">` +
+    `<div class="gallery-stage">` +
+    `<div class="gallery-stage-bar">` +
+    `<span class="gallery-counter" data-gallery-counter="${project.id}">01 / ${total}</span>` +
+    (first.label
+      ? `<span class="gallery-stage-label" data-gallery-label="${project.id}">${tx(first.label)}</span>`
+      : '') +
+    navBtns +
+    `</div>` +
+    `<img src="${escape(first.src)}" alt="${escape(t(first.alt))}" data-gallery-main="${project.id}" loading="lazy" decoding="async" />` +
+    `</div>` +
+    `<figcaption data-gallery-caption="${project.id}">${tx(first.caption)}</figcaption>` +
+    `</figure>` +
+    thumbs +
+    `</div>`
+  );
+}
+
 function projectDetail(project) {
   const fields = [
     [local('문제 · 목표', 'Problem · Goal'), project.objective],
@@ -174,15 +220,7 @@ function projectDetail(project) {
   ];
   return (
     '<div class="project-detail evidence-detail">' +
-    (project.image
-      ? '<figure class="actual-preview"><img src="' +
-        escape(project.image.src) +
-        '" alt="' +
-        escape(t(project.image.alt)) +
-        '" loading="lazy" width="1280" height="800"><figcaption>' +
-        tx(project.image.caption) +
-        '</figcaption></figure>'
-      : '') +
+    projectGallery(project) +
     projectBlueprint(project) +
     '<div class="project-story">' +
     fields
@@ -368,7 +406,7 @@ document.querySelector('#app').innerHTML = `
         const metrics = PROJECT_METRICS[project.id] || [];
         const leadVisual =
           project.id === 'aegis' && project.image
-            ? `<button type="button" class="project-lead-preview" data-open-project="${project.id}" aria-label="${escape(project.title)} 대시보드 상세 보기"><span class="lead-preview-badge">LIVE DASHBOARD · MIDNIGHT WAR ROOM</span><img src="${escape(project.image.src)}" alt="${escape(t(project.image.alt))}" loading="eager" decoding="async" /></button>`
+            ? `<button type="button" class="project-lead-preview" data-open-project="${project.id}" aria-label="${escape(project.title)} 대시보드 상세 보기"><span class="lead-preview-badge">LIVE DASHBOARD · ${project.images?.length || 1} HIGH-RES SCREENS</span><img src="${escape(project.image.src)}" alt="${escape(t(project.image.alt))}" loading="eager" decoding="async" /></button>`
             : '';
         return `<article class="project" data-project="${project.id}" data-alert-level="${alert?.level || 'info'}"><h3><button class="project-toggle" id="toggle-${project.id}" aria-expanded="false" aria-controls="panel-${project.id}" type="button"><span class="project-number">${String(i + 1).padStart(2, '0')}</span><span class="project-heading"><span class="project-meta"><span class="status-dot" aria-hidden="true"></span>${tx(project.status)}<span>·</span>${tx(project.categories)}${project.blueprint?.beacon ? `<span class="project-beacon-pill">[${escape(project.blueprint.beacon.code)} · ${escape(project.blueprint.beacon.proto)}]</span>` : ''}</span><span class="project-title">${escape(project.title)}</span><span class="project-summary">${tx(project.summary)}</span>${metrics.length ? `<span class="project-metric-row">${metrics.map((m) => `<span class="project-metric-chip">${escape(m)}</span>`).join('')}</span>` : ''}${alert ? `<span class="soc-alert-pill" data-level="${alert.level}"><span class="soc-alert-code">${alert.code}</span><span>//</span><span>${tx(alert.msg)}</span></span>` : ''}</span><span class="project-chevron">${chevron}</span></button></h3>${leadVisual}${technologyNetwork(project)}<div class="project-panel" id="panel-${project.id}" role="region" aria-labelledby="toggle-${project.id}" inert><div class="project-panel-clip">${projectDetail(project)}</div></div></article>`;
       }).join('')}</div>
@@ -769,6 +807,30 @@ document.addEventListener('click', (event) => {
     return;
   }
 
+  const galleryThumb = event.target.closest('[data-gallery-project]');
+  if (galleryThumb) {
+    setProjectGallerySlide(
+      galleryThumb.dataset.galleryProject,
+      Number(galleryThumb.dataset.galleryIndex),
+    );
+    return;
+  }
+
+  const galleryStep = event.target.closest('[data-gallery-step]');
+  if (galleryStep) {
+    const projectId = galleryStep.dataset.galleryTarget;
+    const container = document.querySelector(`.project-gallery[data-gallery="${projectId}"]`);
+    const project = projects.find((p) => p.id === projectId);
+    const slides = project?.images?.length ? project.images : project?.image ? [project.image] : [];
+    if (container && slides.length > 1) {
+      const current = Number(container.dataset.activeIndex || 0);
+      const step = Number(galleryStep.dataset.galleryStep || 0);
+      const next = (current + step + slides.length) % slides.length;
+      setProjectGallerySlide(projectId, next);
+    }
+    return;
+  }
+
   const tech = event.target.closest('[data-tech],[data-select-tech]');
   if (tech) {
     selectedTechnology = tech.dataset.tech || tech.dataset.selectTech;
@@ -785,6 +847,34 @@ document.addEventListener('click', (event) => {
     button.focus({ preventScroll: true });
   }
 });
+
+function setProjectGallerySlide(projectId, nextIdx) {
+  const container = document.querySelector(`.project-gallery[data-gallery="${projectId}"]`);
+  const project = projects.find((p) => p.id === projectId);
+  const slides = project?.images?.length ? project.images : project?.image ? [project.image] : [];
+  if (!container || !slides.length) return;
+  const idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+  const slide = slides[idx];
+  container.dataset.activeIndex = String(idx);
+  const mainImg = container.querySelector(`[data-gallery-main="${projectId}"]`);
+  if (mainImg) {
+    mainImg.src = slide.src;
+    mainImg.alt = t(slide.alt);
+  }
+  const counter = container.querySelector(`[data-gallery-counter="${projectId}"]`);
+  if (counter) {
+    counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+  }
+  const labelEl = container.querySelector(`[data-gallery-label="${projectId}"]`);
+  if (labelEl && slide.label) labelEl.textContent = t(slide.label);
+  const captionEl = container.querySelector(`[data-gallery-caption="${projectId}"]`);
+  if (captionEl) captionEl.textContent = t(slide.caption);
+  container.querySelectorAll('[data-gallery-project]').forEach((btn) => {
+    const active = Number(btn.dataset.galleryIndex) === idx;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+}
 
 function refreshBlueprintDetails() {
   document.querySelectorAll('.arch-blueprint').forEach((container) => {
@@ -810,11 +900,13 @@ function applyLocale() {
     );
   document.querySelector('#message').placeholder = t(copy.messagePlaceholder);
   document.querySelector('.skip-link').textContent = t(copy.skip);
-  document.querySelectorAll('.actual-preview img').forEach((image) => {
-    const project = projects.find(
-      (item) => item.id === image.closest('[data-project]').dataset.project,
-    );
-    image.alt = t(project.image.alt);
+  document.querySelectorAll('.project-gallery').forEach((gallery) => {
+    setProjectGallerySlide(gallery.dataset.gallery, Number(gallery.dataset.activeIndex || 0));
+  });
+  document.querySelectorAll('.project-lead-preview img').forEach((image) => {
+    const projectId = image.closest('[data-project]')?.dataset.project;
+    const project = projects.find((item) => item.id === projectId);
+    if (project?.image) image.alt = t(project.image.alt);
   });
   refreshBlueprintDetails();
   renderTechnology();
