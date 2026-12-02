@@ -13,7 +13,8 @@ export const site = {
     'Understanding technology. Building better connections.\nA collection of projects, ideas, and things in progress.',
   ),
   contactEndpoint: null,
-  socialLinks: [],
+  contactEmail: 'sureasdufo@gmail.com',
+  socialLinks: [{ label: 'sureasdufo@gmail.com', url: 'mailto:sureasdufo@gmail.com' }],
 };
 
 export const copy = {
@@ -56,8 +57,12 @@ export const copy = {
     'Tell me what you would like to work on.',
   ),
   contactNote: text(
-    '연락 창구를 준비하고 있습니다. 아직 메시지가 전송되지 않습니다.',
-    'Contact is being set up. Messages are not sent yet.',
+    'sureasdufo@gmail.com 으로 직접 연락하거나, 위 폼에서 보내기를 눌러 메일 앱으로 전송할 수 있습니다.',
+    'Reach out directly at sureasdufo@gmail.com or submit the form above to compose in your mail client.',
+  ),
+  mailtoOpened: text(
+    '메일 앱이 열렸습니다. sureasdufo@gmail.com 으로 전송을 완료해 주세요.',
+    'Opened your mail client addressed to sureasdufo@gmail.com.',
   ),
   unavailable: text(
     '연락 서비스 준비 중입니다. 입력한 내용은 전송되지 않았습니다.',

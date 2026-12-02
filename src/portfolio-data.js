@@ -173,10 +173,10 @@ export const certifications = [
     domain: 'LINUX',
   },
   {
-    id: 'cert-sc900',
-    code: 'CERT-SC900',
-    name: t('SC-900', 'SC-900'),
-    category: t('Microsoft · 클라우드 보안·규정준수', 'Microsoft Security & Compliance'),
+    id: 'cert-az900',
+    code: 'CERT-AZ900',
+    name: t('AZ-900', 'AZ-900'),
+    category: t('Microsoft · Azure 클라우드 기초', 'Microsoft Azure Fundamentals'),
     domain: 'CLOUD',
   },
   {

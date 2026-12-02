@@ -30,7 +30,7 @@ export async function computeSha256Hex(text) {
   return fallbackHexHash(text);
 }
 
-export function mountContact(form, { endpoint, t, copy }) {
+export function mountContact(form, { endpoint, contactEmail, t, copy }) {
   const email = form.elements.email,
     message = form.elements.message;
   const status = form.querySelector('[role="status"]'),
@@ -131,6 +131,16 @@ export function mountContact(form, { endpoint, t, copy }) {
       return;
     }
     if (!endpoint) {
+      if (contactEmail) {
+        const sender = email.value.trim();
+        const subject = encodeURIComponent(`[Blue House Kernel] Inquiry from ${sender}`);
+        const body = encodeURIComponent(
+          `${message.value.trim() || '(No message body)'}\n\n---\nFrom: ${sender}\nSHA-256: ${currentDigest}`,
+        );
+        window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+        setStatus('mailtoOpened');
+        return;
+      }
       setStatus('unavailable');
       return;
     }
