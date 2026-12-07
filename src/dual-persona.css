@@ -1255,8 +1255,13 @@ body.is-mode-glitching main {
   gap: 12px;
 }
 
+.cert-privacy-note {
+  margin-top: 16px;
+}
+
 .cert-card {
   width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1276,6 +1281,34 @@ body.is-mode-glitching main {
   border-color: rgba(176, 118, 34, 0.55);
   transform: translateY(-2px);
   box-shadow: 0 10px 26px rgba(28, 43, 54, 0.06);
+}
+
+.cert-issuer-row {
+  margin-top: auto;
+  padding-top: 8px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  border-top: 1px solid rgba(28, 43, 54, 0.07);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.cert-issuer {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink);
+  opacity: 0.82;
+}
+
+.cert-issued {
+  letter-spacing: 0.03em;
+  color: #825311;
 }
 
 .cert-card.is-teleported {
@@ -1352,6 +1385,18 @@ body.is-mode-glitching main {
 
 [data-ops-mode='soc'] .cert-domain {
   background: rgba(251, 191, 36, 0.14);
+  color: #fcd34d;
+}
+
+[data-ops-mode='soc'] .cert-issuer-row {
+  border-top-color: rgba(251, 191, 36, 0.16);
+}
+
+[data-ops-mode='soc'] .cert-issuer {
+  color: #cbd5e1;
+}
+
+[data-ops-mode='soc'] .cert-issued {
   color: #fcd34d;
 }
 

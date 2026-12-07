@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { createMesh } from '../src/modules/hero-network.js';
 import { validateEmail, computeSha256Hex } from '../src/modules/contact.js';
 import { projects, translate, technologies, certifications } from '../src/content.js';
@@ -211,10 +213,12 @@ test('kernel shell executes Linux commands, VFS navigation, UI triggers, and aut
 
 test('certifications and representative tech SVG icons are complete', () => {
   assert.equal(certifications.length, 9);
+  assert.equal(fs.existsSync(path.join(process.cwd(), 'public', 'docs', 'certs')), false);
   for (const cert of certifications) {
     assert.ok(cert.id && cert.code && cert.domain);
     assert.ok(cert.name.ko && cert.name.en);
     assert.ok(cert.category.ko && cert.category.en);
+    assert.equal(cert.pdf, undefined);
   }
   for (const tech of technologies) {
     const svg = getTechIconSvg(tech.id);

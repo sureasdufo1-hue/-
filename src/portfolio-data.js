@@ -143,6 +143,8 @@ export const certifications = [
     name: t('ISRM', 'ISRM'),
     category: t('정보보안 위험관리', 'InfoSec Risk Management'),
     domain: 'SECURITY',
+    issuer: t('한국방송통신전파진흥원 (KCA)', 'Korea Communications Agency (KCA)'),
+    issued: '2026.11.20',
   },
   {
     id: 'cert-cppg',
@@ -157,6 +159,8 @@ export const certifications = [
     name: t('ADsP', 'ADsP'),
     category: t('국가공인 · 데이터분석 준전문가', 'Data Analytics Semi-Professional'),
     domain: 'DATA',
+    issuer: t('한국데이터산업진흥원 (KDATA)', 'Korea Data Agency (KDATA)'),
+    issued: '2026.11.20',
   },
   {
     id: 'cert-net2',
@@ -164,6 +168,8 @@ export const certifications = [
     name: t('네트워크관리사 2급', 'Network Administrator Lv.2'),
     category: t('국가공인 · 네트워크 인프라', 'Network Infrastructure'),
     domain: 'NETWORK',
+    issuer: t('한국정보통신자격협회 (ICQA)', 'ICQA'),
+    issued: '2026.06.23',
   },
   {
     id: 'cert-linux2',
@@ -171,13 +177,17 @@ export const certifications = [
     name: t('리눅스마스터 2급', 'Linux Master Lv.2'),
     category: t('국가공인 · 리눅스 시스템', 'Linux System Admin'),
     domain: 'LINUX',
+    issuer: t('한국정보통신진흥협회 (KAIT)', 'KAIT'),
+    issued: '2026.10.02',
   },
   {
     id: 'cert-az900',
     code: 'CERT-AZ900',
     name: t('AZ-900', 'AZ-900'),
-    category: t('Microsoft · Azure 클라우드 기초', 'Microsoft Azure Fundamentals'),
+    category: t('Azure 클라우드 기초', 'Azure Fundamentals'),
     domain: 'CLOUD',
+    issuer: t('Microsoft', 'Microsoft'),
+    issued: '2026.06.19',
   },
   {
     id: 'cert-history1',
@@ -185,6 +195,8 @@ export const certifications = [
     name: t('한국사능력검정 1급', 'Korean History Test Lv.1'),
     category: t('국가인증 · 1급', 'National Certification · Lv.1'),
     domain: 'GENERAL',
+    issuer: t('국사편찬위원회', 'National Institute of Korean History'),
+    issued: '2014.06.10',
   },
 ];
 export const projects = [
