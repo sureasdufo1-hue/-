@@ -59,7 +59,7 @@ export const technologies = [
     mark: 'Py',
     color: '#3572a5',
     group: 'backend',
-    description: t('SOC 대시보드 코드', 'SOC dashboard code'),
+    description: t('FastAPI 엔진 · SOC 대시보드', 'FastAPI engine · SOC dashboard'),
   },
   {
     id: 'suricata',
@@ -467,44 +467,96 @@ export const projects = [
   {
     id: 'privacy',
     title: 'Privacy Filter',
-    categories: t('개인정보 · 정책 설계', 'Privacy · policy design'),
-    status: t('설계 단계', 'Design stage'),
+    categories: t(
+      '의료 개인정보 보호 · AI 경량화 · Highpass MediQ 연계',
+      'Medical PII protection · AI quantization · Highpass MediQ',
+    ),
+    status: t(
+      '풀스택 연계 · 35쪽 비운영 합성 증적',
+      'Full-stack integration · 35p synthetic evidence',
+    ),
     summary: t(
-      '탐지·마스킹·정책 판단·결과 검증을 분리하는 개인정보 보호 엔진 설계입니다.',
-      'A privacy engine design separating detection, masking, policy decisions and result validation.',
+      'GPU 없는 의료기관 폐쇄망 환경에서 한국어 의료 특화 KoELECTRA(ONNX INT8 · 14.13MB)와 결정론적 규칙·KCD-8 온톨로지·Fail-Closed 사후 검증을 결합해 개인정보를 보호하고, Highpass MediQ(PostgreSQL·Orthanc PACS)와 직접 연계한 의료보안 엔진입니다.',
+      'A medical privacy protection engine built for GPU-less closed hospital networks—combining a fine-tuned Korean medical KoELECTRA (ONNX INT8, 14.13 MB), deterministic rules, KCD-8 ontology, and Fail-Closed post-verification, integrated directly with Highpass MediQ (PostgreSQL & Orthanc PACS).',
     ),
     objective: t(
-      '한국어·영어 텍스트와 의료정보 확장을 고려해 개인정보 처리 흐름을 정의하는 것.',
-      'Define privacy-processing flows for Korean and English text, with medical-data extensions in scope.',
+      '의료기관 폐쇄망의 CPU 제약 환경에서 한국어 임상 텍스트와 DICOM 메타데이터의 개인정보를 정밀하게 탐지하되, 진료(필수 식별자 유지)·연구(가명·일반화)·외부 AI(전면 마스킹) 목적에 따라 차등 보호하고, 장애·위조·감사 실패 시에도 원문을 남기지 않고 안전하게 차단(Fail-Closed)하는 체계를 구축하는 것이 목표였습니다.',
+      'The objective was to accurately protect PII in Korean clinical text and DICOM metadata on CPU-only air-gapped hospital networks—applying purpose-based policies across treatment, research, and external AI while enforcing Fail-Closed blocking without raw-text leakage during faults, tampering, or audit failures.',
     ),
     role: t(
-      '개인정보 비식별화 아키텍처 설계, 탐지·정책 적용·마스킹·재검증 분리 프로세스 정의.',
-      'Architected personal data de-identification pipeline and defined separated stages for detection, policy enforcement, masking, and reverification.',
+      '보안 아키텍처 설계, OpenAI Privacy Filter 로컬 비교 검증 및 한국어 의료 KoELECTRA 파인튜닝·ONNX INT8 경량화, 15개 핵심 모듈(6,870줄) FastAPI 엔진·5-Tab 웹 워크벤치 구현, 비루트 OCI 컨테이너(UID 10001) 빌드, Highpass MediQ(HS256 10요소 요청 바인딩·승인 Registry·내구성 SQLite↔PG 감사 큐) 연계와 35쪽 증적 정리까지 전 과정을 단독 수행했습니다.',
+      'Executed end to end: security architecture design, local benchmarking against OpenAI Privacy Filter, KoELECTRA fine-tuning and ONNX INT8 quantization, 15 core FastAPI modules (6,870 LOC) and 5-tab workbench UI, non-root OCI packaging (UID 10001), Highpass MediQ integration (HS256 10-field request binding, approved-use registry, durable SQLite-to-PG audit queue), and the 35-page evidence portfolio.',
     ),
     implementation: t(
-      '프로젝트 정의서와 요구사항·처리정책·모델 검증·시험 계획 문서를 확인했습니다.',
-      'Reviewed the charter, requirements, processing policies, model validation and test plans.',
+      'OpenAI Privacy Filter를 동일 CPU(4스레드) 환경에서 로컬 비교군으로 실측한 뒤, 한국어 의무기록 합성 3,000건(17 BIO 라벨)으로 KoELECTRA-Small-v3를 파인튜닝하고 ONNX INT8(56.2MB→14.13MB · -73.7%, SHA-256 검증)로 경량화했습니다. 1차 탐지(KoELECTRA + YAML 규칙 v1.7.1 + KCD-8 의학 사전) 뒤 SpanMerger·PolicyEngine·Transform(태그 마스킹·HMAC-SHA256 가명화·연령/지역 일반화)을 거쳐 Verification v1.6.1·ResidualGuard v1.1.1로 잔존 개인정보를 재검증합니다. Highpass MediQ와는 30초 HS256 JWT 및 10요소 SHA-256 요청 바인딩(highpass-pf-http/1)으로 연결해 승인 Registry를 사전 검증하고, 동기 감사 파일 쓰기 실패 시 503 차단, DB 장애 시 원문을 저장하지 않는 SQLite WAL 큐 적재 후 PostgreSQL 영수증(database_audit_receipts)과 1:1 대사합니다.',
+      'Benchmarked OpenAI Privacy Filter locally on 4 CPU threads, then fine-tuned KoELECTRA-Small-v3 on 3,000 synthetic Korean clinical notes (17 BIO labels) and quantized it to ONNX INT8 (56.2 MB→14.13 MB, -73.7%, SHA-256 verified). Detection (KoELECTRA + YAML rules v1.7.1 + KCD-8 ontology) flows through SpanMerger, purpose-based PolicyEngine, Transform (tagging, HMAC-SHA256 pseudonymization, generalization), and Verification v1.6.1 + ResidualGuard v1.1.1 post-audit. Connected to Highpass MediQ via highpass-pf-http/1 with 30s HS256 JWTs, 10-field SHA-256 request binding, pre-call Registry checks, 503 guards on sync audit failure, and a raw-text-free SQLite WAL queue reconciled 1:1 against PostgreSQL receipts.',
     ),
     result: t(
-      '2026-09-22 설계 기준선이 있습니다. 별도 프로젝트의 엔진 구현과 탐지 성능은 확인되지 않았으며, 검토 중인 모델을 사용 경험으로 표시하지 않습니다.',
-      'A September 22 design baseline exists. Engine implementation and detection performance for this separate project are unverified; candidate models are not presented as used technologies.',
+      '2026-12-07 비운영 합성 재검증 기준 PF 전체 회귀 462/462 통과(브랜치 커버리지 90.75% · Ruff 0 errors), Highpass HTTP 계약 30/30, 내구성 감사 큐 풀스택 47/47, Highpass·PG·Orthanc·PF 풀스택 연동·감사 장애 503 차단 41/41·92/92, 비루트 OCI 무캐시 재빌드(70파일·35패키지 일치) 84/84를 확인했습니다. 30분 혼합 부하(21,219건 · PF 경유 p95 186.69ms) 및 DB 4회 강제 복구에서 장애 감사·PG 영수증 1,131/1,131건 누락·중복 0건을 달성했고, 단문 50 RPS(53.4~55.7 RPS)를 충족했습니다. 다만 동시 장문(2,048토큰) 500ms 목표 미달(2,145ms), 외부 독립 품질 평가(48문서 인계·대기), 미검증 DICOM 바이너리 반출 409 차단, 60분 복구·HA·운영 승인은 심의 게이트 미결/비검증 경계로 투명하게 구분해 두었습니다.',
+      'As of the Dec 7, 2026 synthetic baseline, verified 462/462 PF regression tests (90.75% branch coverage, Ruff 0 errors), 30/30 Highpass HTTP contract checks, 47/47 durable audit queue tests, 41/41 full-stack Highpass/PG/Orthanc/PF integration and 92/92 audit-failure 503 checks, and 84/84 non-root OCI no-cache rebuild checks (70 files, 35 pinned packages). A 30-minute mixed load test (21,219 requests, 186.69 ms p95) with 4 forced DB recoveries reconciled 1,131/1,131 audit receipts with zero loss/duplication, and short-text load met 50 RPS (53.4–55.7 RPS). Open decision-gate boundaries—concurrent long-text 2,048-token latency exceeding 500 ms (2,145 ms), pending 48-document external quality review, HTTP 409 DICOM binary export block, and unverified 60-min recovery/HA/production approval—are explicitly separated.',
     ),
-    sources: ['PRIVACY-01'],
+    sources: ['PRIVACY-01', 'PRIVACY-PDF-20261207'],
     technologies: [
       use(
-        'design',
-        '개인정보 처리 정책과 검증 기준 설계',
-        'Privacy-processing policy and validation design',
-        'PRIVACY-01',
+        'python',
+        'KoELECTRA-Small ONNX INT8(14.13MB), YAML 규칙 v1.7.1, KCD-8 의학 사전, Verification v1.6.1·ResidualGuard v1.1.1 및 5-Tab FastAPI 웹 워크벤치를 구현했습니다.',
+        'Built the FastAPI engine with KoELECTRA-Small ONNX INT8 (14.13 MB), YAML rules v1.7.1, KCD-8 medical ontology, Verification v1.6.1 + ResidualGuard v1.1.1, and 5-tab workbench.',
+        'PRIVACY-PDF-20261207',
       ),
       use(
-        'markdown',
-        '정의서·모델 검증·시험 계획 문서화',
-        'Charter, model-validation and test-plan documentation',
+        'node',
+        'Highpass MediQ 주 서버(Node.js 24)와 Privacy HTTP Bridge(30초 HS256 JWT · 10요소 요청 바인딩 · 승인 Registry) 및 SQLite WAL 내구성 감사 큐를 연계 구현했습니다.',
+        'Integrated Highpass MediQ (Node.js 24), the Privacy HTTP Bridge (30s HS256 JWT, 10-field request binding, approved-use Registry), and the durable SQLite WAL audit queue.',
+        'PRIVACY-PDF-20261207',
+      ),
+      use(
+        'postgres',
+        'PostgreSQL 16 동의·제한 토큰·감사 체인(audit_logs)과 장애 복구 후 SQLite 큐 대사용 수신 영수증(database_audit_receipts) 1,131건 일치를 검증했습니다.',
+        'Operated PostgreSQL 16 consent/token/audit chains (audit_logs) and verified 1,131/1,131 reconciliation with database_audit_receipts after forced DB recoveries.',
+        'PRIVACY-PDF-20261207',
+      ),
+      use(
+        'docker',
+        '비루트 UID 10001·고정 35패키지·오프라인 Multi-stage OCI 컨테이너(PF)와 PostgreSQL·Orthanc PACS 풀스택 격리 환경을 구성했습니다.',
+        'Packaged the offline multi-stage non-root OCI container (UID 10001, 35 pinned packages) alongside isolated PostgreSQL 16 and Orthanc PACS containers.',
+        'PRIVACY-PDF-20261207',
+      ),
+      use(
+        'design',
+        '탐지·정책(진료/연구/외부AI)·사후검증(Fail-Closed) 경계 분리, DICOM PS 3.15 PoC 409 차단 및 책임자 심의 게이트 기준을 설계했습니다.',
+        'Designed separated detection, purpose-based policy, and Fail-Closed post-verification layers, HTTP 409 DICOM export blocking, and formal decision-gate boundaries.',
         'PRIVACY-01',
       ),
     ],
-    timeline: [],
+    timeline: [
+      {
+        date: '2026-11',
+        title: t('AI 모델 비교 실측 · KoELECTRA ONNX INT8 경량화', 'AI model benchmark & KoELECTRA ONNX INT8 quantization'),
+        body: t(
+          'OpenAI Privacy Filter 로컬 CPU HTTP 비교 실측 후, 한국어 의무기록 합성 3,000건으로 KoELECTRA-Small을 파인튜닝해 ONNX INT8(14.13MB · -73.7% · F1 1.0000 일치)로 양자화하고 SHA-256 무결성 가드를 적용했습니다.',
+          'Benchmarked OpenAI Privacy Filter locally on CPU, then fine-tuned KoELECTRA-Small on 3,000 synthetic Korean clinical records and quantized to ONNX INT8 (14.13 MB, -73.7%, F1 1.0000 parity) with SHA-256 integrity checks.',
+        ),
+        source: 'PRIVACY-PDF-20261207',
+      },
+      {
+        date: '2026-12-03',
+        title: t('하이브리드 탐지 · Fail-Closed 검증 · Zero-Trust OCI', 'Hybrid detection, Fail-Closed guard & Zero-Trust OCI'),
+        body: t(
+          'YAML 규칙 v1.7.1, KCD-8 의학 사전, Verification v1.6.1·ResidualGuard v1.1.1을 결합해 영문 의뢰문 잔존(3→0건)을 해소하고, HS256 10요소 요청 바인딩 및 비루트 UID 10001 오프라인 OCI 재빌드(84/84 PASS)를 검증했습니다.',
+          'Combined YAML rules v1.7.1, KCD-8 ontology, and Verification v1.6.1 + ResidualGuard v1.1.1 (eliminating 3→0 English referral residuals), verified HS256 10-field binding and non-root UID 10001 OCI rebuild (84/84 PASS).',
+        ),
+        source: 'PRIVACY-PDF-20261207',
+      },
+      {
+        date: '2026-12-07',
+        title: t('Highpass MediQ 풀스택 연계 · 30분 부하·DB 복구 · 35쪽 포트폴리오', 'Highpass MediQ full-stack, 30m load/DB recovery & 35p report'),
+        body: t(
+          'Highpass·PG·Orthanc·PF 풀스택 실연동(41/41·92/92), 30분 부하 21,219건·DB 4회 복구(1,131건 영수증 누락·중복 0건), 5-Tab 웹 워크벤치 실증을 마치고 35쪽 PDF로 정리했습니다.',
+          'Completed full-stack Highpass/PG/Orthanc/PF integration (41/41, 92/92), 30-minute load (21,219 reqs) with 4 DB recoveries (1,131 receipts reconciled), 5-tab workbench verification, and compiled the 35-page PDF.',
+        ),
+        source: 'PRIVACY-PDF-20261207',
+      },
+    ],
     links: [],
     image: null,
   },
@@ -745,6 +797,58 @@ mediq.images = [
   },
 ];
 mediq.image = mediq.images[0];
+const privacy = projects.find((project) => project.id === 'privacy');
+privacy.links.push(
+  {
+    label: t('완성 포트폴리오 PDF 다운로드 (35쪽)', 'Download Complete Portfolio PDF (35p)'),
+    url: '/docs/privacy-filter-portfolio.pdf',
+    download: '의료보안_PrivacyFilter_Highpass_MediQ_완성포트폴리오_김범희.pdf',
+  },
+  {
+    label: t('PDF 새 탭에서 보기', 'View PDF in new tab'),
+    url: '/docs/privacy-filter-portfolio.pdf',
+    external: true,
+  },
+);
+privacy.images = [
+  {
+    src: '/images/privacy-architecture.png',
+    label: t('심층 방어 파이프라인 · 책임 경계', 'Defense-in-Depth · Boundary'),
+    alt: t(
+      'Highpass MediQ와 Privacy Filter Engine(OCI UID 10001) 간 심층 방어 파이프라인과 책임 경계 구성도 (HS256 JWT, KoELECTRA INT8 ONNX, YAML 규칙 v1.7.1, KCD-8, SpanMerger, PolicyEngine, Transform, Fail-Closed 사후 검증)',
+      'Defense-in-depth pipeline and responsibility boundary between Highpass MediQ and Privacy Filter Engine (HS256 JWT, KoELECTRA INT8 ONNX, YAML rules v1.7.1, KCD-8, SpanMerger, PolicyEngine, Transform, Fail-Closed post-verification)',
+    ),
+    caption: t(
+      'Highpass MediQ ↔ Privacy Filter 심층 방어 흐름 (완성 포트폴리오 7쪽 · 2026-12-07). Highpass가 동의·권한·승인 Registry·PACS를 담당하고, Privacy Filter가 Zero-Trust 게이트·하이브리드 탐지·목적별 변환·Fail-Closed 사후 검증을 수행합니다.',
+      'Highpass MediQ ↔ Privacy Filter defense-in-depth flow (Portfolio p.7 · Dec 7, 2026): Highpass owns consent, Registry, and PACS while Privacy Filter executes Zero-Trust auth, hybrid detection, purpose-based transforms, and Fail-Closed verification.',
+    ),
+  },
+  {
+    src: '/images/privacy-workbench.png',
+    label: t('5-Tab 웹 워크벤치 · 실시간 시뮬레이터', '5-Tab Workbench · Simulator'),
+    alt: t(
+      'Privacy Filter 5-Tab 모듈형 웹 워크벤치 및 Clinical Redaction Hero 목적별(진료·연구·외부 AI) 실시간 먹칠 시뮬레이터 화면',
+      'Privacy Filter 5-tab modular web workbench and Clinical Redaction Hero purpose-based live redaction simulator',
+    ),
+    caption: t(
+      'Clinical Redaction Hero 및 5-Tab 워크벤치 실증 (완성 포트폴리오 29쪽). 진료·연구·외부 AI 전환 시 동일 임상 차트의 성명·병록번호·주민번호·연락처가 정책에 따라 유지·가명화·마스킹으로 즉시 전환됩니다.',
+      'Clinical Redaction Hero & 5-tab workbench UI (Portfolio p.29): switching between treatment, research, and external AI immediately toggles identifier retention, pseudonymization, and redaction under KCD-8 protection.',
+    ),
+  },
+  {
+    src: '/images/privacy-audit-dashboard.png',
+    label: t('무원문 보안 감사 · 모니터링 대시보드', 'Zero-Raw Audit Dashboard'),
+    alt: t(
+      'Privacy Filter 보안 감사·모니터링 대시보드 — 총 처리 요청, Fail-Closed 차단 비율, 평균 지연(115.79 ms), 목적별 분포 및 원문 미포함 차단 피드',
+      'Privacy Filter security audit and monitoring dashboard showing total requests, Fail-Closed block rate, mean latency (115.79 ms), purpose breakdown, and raw-content-free block feed',
+    ),
+    caption: t(
+      '무원문 보안 감사·모니터링 대시보드 (완성 포트폴리오 35쪽). 총 요청, Fail-Closed 차단 비율, 평균 처리 지연, 목적별 트래픽 분포와 환자 원문·인증 토큰을 저장하지 않는 차단 인시던트 피드를 조회합니다.',
+      'Zero-raw-content security audit dashboard (Portfolio p.35): tracks request totals, Fail-Closed block rates, latency, traffic by purpose, and an incident feed storing zero patient text or tokens.',
+    ),
+  },
+];
+privacy.image = privacy.images[0];
 
 const projectBlueprints = {
   aegis: {
@@ -886,50 +990,50 @@ const projectBlueprints = {
     edges: ['DNAT .164 / WAF', 'TCP 3306 / L3 .40.2', 'Syslog 514 / SPAN'],
   },
   privacy: {
-    beacon: { code: 'PRIV-MASK', ip: '10.30.8.21:9000', proto: 'PII-PIPELINE' },
+    beacon: { code: 'PRIV-MASK', ip: '127.0.0.1:8000', proto: 'HS256+ONNX' },
     nodes: [
       {
-        id: 'raw-doc',
-        tier: 'INPUT',
-        label: 'KO/EN Clinical Text',
-        meta: 'Unstructured Stream',
+        id: 'highpass-bridge',
+        tier: 'AUTH · REGISTRY',
+        label: 'Highpass Bridge & JWT',
+        meta: 'HS256 30s · 10-Field Bind',
         detail: t(
-          '국문·영문 혼합 텍스트 및 민감 의료정보가 포함된 원시 입력 스트림.',
-          'Unstructured Korean/English text streams containing sensitive personal and medical identifiers.',
+          'Highpass MediQ 서버가 승인 사용처 Registry·동의 상태를 사전 검증한 뒤, 30초 만료 HS256 JWT와 10요소 SHA-256 request_binding으로 Privacy Filter를 호출합니다.',
+          'Highpass MediQ pre-verifies consent and the approved-use Registry, then calls Privacy Filter with a 30s HS256 JWT and 10-field SHA-256 request_binding.',
         ),
       },
       {
-        id: 'pii-detector',
-        tier: 'DETECT',
-        label: 'PII Detection Stage',
-        meta: 'Pattern + Context',
+        id: 'hybrid-detector',
+        tier: 'DETECT · ONNX',
+        label: 'KoELECTRA + Rules + KCD-8',
+        meta: 'INT8 14.13MB · v1.7.1',
         detail: t(
-          '식별자 후보를 탐지하고 문맥 정보를 태깅하는 1차 분리 계층.',
-          'Primary detection stage identifying candidate PII entities and tagging context.',
+          '경량 KoELECTRA ONNX INT8(14.13MB · SHA-256 검증) 문맥 탐지, YAML 규칙 v1.7.1, KCD-8 의학 온톨로지를 병렬 결합하고 SpanMerger로 민감도 계층 충돌을 정규화합니다.',
+          'Combines quantized KoELECTRA ONNX INT8 (14.13 MB, SHA-256 verified), YAML rules v1.7.1, and KCD-8 medical ontology in parallel, resolving overlaps via SpanMerger.',
         ),
       },
       {
-        id: 'policy-masker',
-        tier: 'POLICY',
-        label: 'Policy & Mask Engine',
-        meta: 'Rule Enforcement',
+        id: 'policy-transform',
+        tier: 'POLICY · GUARD',
+        label: 'PolicyEngine & ResidualGuard',
+        meta: 'v1.6.1 · Fail-Closed 503',
         detail: t(
-          '탐지 결과에 보안 정책을 대조하여 마스킹·토큰화·가명처리를 수행.',
-          'Applies security policy rules to execute masking, tokenization, or pseudonymization.',
+          '진료·연구(HMAC-SHA256 가명화·일반화)·외부 AI 목적별 변환 후 Verification v1.6.1과 ResidualGuard v1.1.1로 재탐지하며, 잔존·모델 장애 시 본문 없는 503으로 차단합니다.',
+          'Applies treatment/research/external-AI transforms and re-audits via Verification v1.6.1 + ResidualGuard v1.1.1, returning a bodyless 503 on residual PII or model faults.',
         ),
       },
       {
-        id: 'reverify-gate',
-        tier: 'VERIFY',
-        label: 'Leakage Re-Verification',
-        meta: '2nd-Pass Audit',
+        id: 'durable-audit',
+        tier: 'AUDIT · RECONCILE',
+        label: 'SQLite WAL ↔ PG Receipt',
+        meta: '0 Raw Text · 1,131/1,131',
         detail: t(
-          '마스킹 후 잔존 개인정보 누출 여부를 재검증하여 출력 안전성을 보장.',
-          'Second-pass verification gate auditing masked output for residual data leakage.',
+          '동기 감사 파일 쓰기 실패 시 즉시 503 차단하며, DB 장애 중에는 원문을 미저장하는 SQLite WAL 큐에 기록한 뒤 복구 시 PostgreSQL 영수증과 1:1 대사(1,131건 누락·중복 0건)합니다.',
+          'Blocks with 503 on synchronous audit write failure; during DB outages, logs minimal metadata to a raw-text-free SQLite WAL queue and reconciles 1:1 with PostgreSQL receipts (1,131/1,131).',
         ),
       },
     ],
-    edges: ['Tokenize Stream', 'Policy Matrix', 'Residual Check'],
+    edges: ['HS256 / 10-Field Bind', 'SpanMerger / Policy', 'Sync Audit / PG Queue'],
   },
   studio: {
     beacon: { code: 'EDGE-STUDIO', ip: '127.0.0.1:5173', proto: 'TLS-1.3-GCM' },

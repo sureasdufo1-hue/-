@@ -21,6 +21,7 @@ Codex의 저장된 프로젝트 목록과 최근 작업 목록을 확인하고, 
 | MEDIQ-02 | `메디큐 프로젝트/docs/implementation/MEDIQ-UI-001/IMPLEMENTATION-REPORT.md`, `docs/mockups/mediq-patient-experience-mockup.html` | 독립 HTML 환자 경험 목업; 2026-09-26 기록; 합성 데이터 | 화면은 실제 서비스·임상·운영 상태의 증거가 아님. 이후 원본 목업에 추가된 기능은 초기 보고서와 범위가 다를 수 있음 |
 | INFRA-01 | `네트워크 보안 인프라 구축 프로젝트/docs/source/01_PROJECT_EXECUTION_PLAN.md`, `02_REQUIREMENTS_TRACEABILITY.md`, source 파일 목록 및 아래 작업 분석 | 경계·DMZ·VLAN·서버 영역 설계, 요구사항 추적·검수 계획 | 실제 설정·패킷·검수 미확인. 미검증은 미구축 단정이 아님. 팀 역할을 개인 성과로 사용하지 않음 |
 | PRIVACY-01 | `개인정보마스킹 프로젝트 Privacy Filter/01_PROJECT_CHARTER.md`, 루트 문서 목록 | 2026-09-22 설계 기준선, 탐지·정책·마스킹·재검증 분리 | 코드와 실측 성능 미확인. 후보 모델·계획 기술은 스택에서 제외. HiPass의 별도 Privacy 코드와 혼동하지 않음 |
+| PRIVACY-PDF-20261207 | `개인정보마스킹 프로젝트 Privacy Filter/docs/portfolio/의료보안_PrivacyFilter_Highpass_MediQ_완성포트폴리오_김범희.pdf` (35쪽) | OpenAI PF 로컬 비교 실측, KoELECTRA-Small 파인튜닝·ONNX INT8(14.13MB), 규칙 v1.7.1·KCD-8·Verification v1.6.1·ResidualGuard v1.1.1, HS256 10요소 요청 바인딩·Highpass MediQ 실연계, 비루트 UID 10001 OCI, 462/462 회귀·30분 부하 21,219건·DB 4회 복구(1,131/1,131 영수증) | 비운영 합성 데이터 검증 기준. 동시 장문 2,048토큰 500ms 목표 미달(2,145ms), 48문서 독립 외부 품질 평가 대기, DICOM 바이너리 반출 409 차단, 60분 복구·HA·운영 승인은 미결·비검증 범위로 구분 |
 | STUDIO-01 | 현재 작업 요구사항·계획 문서, src, package.json, tests, QA.md 및 화면 검수 | 요구사항 정의, Codex 지원 구현·검수, Canvas/Vite/JS 사용 | 로컬 구현. 공개 배포·연락 전송 안 함 |
 
 ## 접근 가능한 작업·대화

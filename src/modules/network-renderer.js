@@ -6,7 +6,7 @@ const DEFAULT_BEACONS = [
   { id: 'aegis', code: 'AEGIS-IDS', ip: '10.10.1.12:8443', proto: 'SURICATA/EVE' },
   { id: 'mediq', code: 'MEDIQ-GW', ip: '10.20.4.08:443', proto: 'DICOM-DPoP' },
   { id: 'infrastructure', code: 'DMZ-FW01', ip: '10.10.70.214:443', proto: 'TRUSGUARD+WAF' },
-  { id: 'privacy', code: 'PRIV-MASK', ip: '10.30.8.21:9000', proto: 'PII-PIPELINE' },
+  { id: 'privacy', code: 'PRIV-MASK', ip: '127.0.0.1:8000', proto: 'HS256+ONNX' },
   { id: 'studio', code: 'EDGE-STUDIO', ip: '127.0.0.1:5173', proto: 'TLS-1.3-GCM' },
 ];
 

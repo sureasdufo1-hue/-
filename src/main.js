@@ -72,7 +72,7 @@ const PROJECT_METRICS = {
   aegis: ['AZURE 2VM · WAZUH', 'CIS 50%→75%', '5,622 TI EVENTS', 'CTEM 3/3 PATCHED'],
   mediq: ['700 CT SLICES', '148/148 TESTS'],
   infrastructure: ['24,817 ELK LOGS', 'INLINE WAF'],
-  privacy: ['PII MASKING', 'POLICY SPEC'],
+  privacy: ['KOELECTRA 14.1MB', '462/462 TESTS', '1,131/1,131 AUDIT', 'FAIL-CLOSED 503'],
   studio: ['GEODESIC 3D', 'KERNEL SHELL'],
 };
 
@@ -109,10 +109,13 @@ const PROJECT_ALERTS = {
   },
   privacy: {
     level: 'warn',
-    code: 'SPEC',
-    riskHop: 0,
-    riskLabel: 'RAW PII EXPOSURE POINT',
-    msg: local('설계 기준선 · 탐지 엔진 미구현', 'Design baseline · engine not deployed'),
+    code: 'AUDIT',
+    riskHop: 2,
+    riskLabel: 'FAIL-CLOSED · 2,048-TOK >500MS',
+    msg: local(
+      '합성 풀스택 462/462·30분 부하 PASS · 동시 장문 500ms·외부 품질평가 미결',
+      'Synthetic full-stack 462/462 & 30m load PASS · 2,048-tok >500ms & ext review pending',
+    ),
   },
   studio: {
     level: 'info',
