@@ -204,7 +204,7 @@ export const projects = [
     id: 'aegis',
     title: 'Aegis · SOC Platform',
     categories: t('보안관제 · 클라우드 실운영 · 자율 차단 · AI 보안', 'SOC operations · cloud production · autonomous EDL · AI security'),
-    status: t('클라우드 실운영 · 28쪽 실측 증적', 'Cloud production · 28p live evidence'),
+    status: t('실운영', 'Production'),
     summary: t(
       '로컬 4VM 관제 랩과 실제 인터넷 운영 서버(Azure Highpass)·격리 허니팟을 3단 보안 경계로 연결하고, Wazuh SIEM·커널 EDL 무인 차단·무중단 CIS 하드닝·AI 보안까지 전면 구축한 실운영 SOC 플랫폼입니다.',
       'A production SOC platform connecting a local 4-VM lab, an internet-facing Azure Highpass server, and an isolated honeypot across a 3-tier boundary—combining Wazuh SIEM, autonomous kernel EDL blocking, zero-downtime CIS hardening, and AI security.',
@@ -294,7 +294,7 @@ export const projects = [
     id: 'mediq',
     title: 'Medi Q',
     categories: t('의료영상 보안 · 환자 동의 플랫폼', 'Medical imaging security · consent platform'),
-    status: t('합성 데이터 MVP / PoC · 65쪽 증적', 'Synthetic-data MVP/PoC · 65p evidence'),
+    status: t('구현 완료', 'Implemented'),
     summary: t(
       '환자가 병원을 옮길 때 CD를 직접 들고 가지 않아도, 공유할 병원·기간·검사를 직접 선택하고 의료진이 서버 검증을 거쳐 승인된 영상만 열람하도록 만든 의료영상 공유 플랫폼입니다.',
       'A patient-consent medical imaging platform where patients choose which hospital, timeframe, and exams to share—replacing physical CD transfers with server-verified access.',
@@ -384,7 +384,7 @@ export const projects = [
     id: 'infrastructure',
     title: 'DMZ · VLAN Security Architecture',
     categories: t('네트워크 · 방화벽 · WAF · ELK', 'Network · firewall · WAF · ELK'),
-    status: t('전면 구축 · 실장비·ELK·WAF 증적', 'Full lab build · hardware, ELK & WAF evidence'),
+    status: t('구축 완료', 'Built'),
     summary: t(
       '외부에 공개되는 웹 서비스와 내부 업무망·서버를 안전하게 나누고, 방화벽·스위치·웹 방화벽·중앙 로그 분석까지 실제 장비로 처음부터 끝까지 구축한 프로젝트입니다.',
       'Built an end-to-end corporate network security environment on real hardware—separating public web services from internal staff and core servers with firewalls, WAF, and central log analysis.',
@@ -471,10 +471,7 @@ export const projects = [
       '의료 개인정보 보호 · AI 경량화 · Highpass MediQ 연계',
       'Medical PII protection · AI quantization · Highpass MediQ',
     ),
-    status: t(
-      '풀스택 연계 · 35쪽 비운영 합성 증적',
-      'Full-stack integration · 35p synthetic evidence',
-    ),
+    status: t('구현 완료', 'Implemented'),
     summary: t(
       'GPU 없는 의료기관 폐쇄망 환경에서 한국어 의료 특화 KoELECTRA(ONNX INT8 · 14.13MB)와 결정론적 규칙·KCD-8 온톨로지·Fail-Closed 사후 검증을 결합해 개인정보를 보호하고, Highpass MediQ(PostgreSQL·Orthanc PACS)와 직접 연계한 의료보안 엔진입니다.',
       'A medical privacy protection engine built for GPU-less closed hospital networks—combining a fine-tuned Korean medical KoELECTRA (ONNX INT8, 14.13 MB), deterministic rules, KCD-8 ontology, and Fail-Closed post-verification, integrated directly with Highpass MediQ (PostgreSQL & Orthanc PACS).',
