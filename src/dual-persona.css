@@ -1508,11 +1508,176 @@ body.is-mode-glitching main {
   margin-top: 12px;
 }
 
+.about-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-portrait-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.profile-portrait-frame {
+  position: relative;
+  flex: 0 0 144px;
+  width: 144px;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #eae8e1;
+  box-shadow: 0 12px 28px rgba(24, 24, 21, 0.08);
+  cursor: pointer;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.35s ease;
+}
+
+.profile-portrait-frame:hover,
+.profile-portrait-frame:focus-visible {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: 0 16px 34px rgba(24, 24, 21, 0.13);
+  outline: none;
+}
+
+.profile-portrait-frame:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 4px var(--accent);
+}
+
+.profile-portrait-video,
+.profile-portrait-smile-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: filter 0.35s ease, opacity 0.65s ease;
+}
+
+.profile-portrait-smile-fallback {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.profile-portrait-frame.is-fallback-smile .profile-portrait-smile-fallback {
+  opacity: 1;
+}
+
+.profile-live-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(20, 20, 18, 0.56);
+  backdrop-filter: blur(6px);
+  color: #f6f4ee;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  opacity: 0.72;
+  transition: opacity 0.25s ease, background-color 0.25s ease;
+}
+
+.profile-portrait-frame:hover .profile-live-badge,
+.profile-portrait-frame.is-playing .profile-live-badge {
+  opacity: 1;
+}
+
+.profile-live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a3a198;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.profile-portrait-frame.is-playing .profile-live-dot {
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.26);
+}
+
+.profile-portrait-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.profile-role-tag {
+  margin: 0;
+}
+
+.profile-portrait-note {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.65;
+}
+
+.profile-portrait-hint {
+  margin: 2px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  opacity: 0.78;
+}
+
 .about-intro {
   font-family: var(--serif);
   font-size: clamp(1.5rem, 2.6vw, 2.3rem);
   font-weight: 300;
   line-height: 1.55;
+}
+
+/* SOC Night Mode treatment for Live Portrait */
+[data-ops-mode='soc'] .profile-portrait-frame {
+  border-radius: 4px;
+  border-color: rgba(56, 189, 248, 0.34);
+  background: #0d1622;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.52),
+    inset 0 0 0 1px rgba(56, 189, 248, 0.14);
+}
+
+[data-ops-mode='soc'] .profile-portrait-frame:hover,
+[data-ops-mode='soc'] .profile-portrait-frame.is-playing {
+  border-color: rgba(56, 189, 248, 0.72);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.6),
+    0 0 22px rgba(56, 189, 248, 0.18);
+}
+
+[data-ops-mode='soc'] .profile-portrait-video,
+[data-ops-mode='soc'] .profile-portrait-smile-fallback {
+  filter: brightness(0.9) contrast(1.05) saturate(0.95);
+}
+
+[data-ops-mode='soc'] .profile-live-badge {
+  border-radius: 2px;
+  background: rgba(5, 11, 18, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+}
+
+[data-ops-mode='soc'] .profile-portrait-frame.is-playing .profile-live-dot {
+  background: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
 }
 
 /* ==========================================================================
@@ -1985,6 +2150,15 @@ body.is-mode-glitching main {
   }
   .hud-defense-pill {
     display: none;
+  }
+  .profile-portrait-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .profile-portrait-frame {
+    flex-basis: auto;
+    width: 128px;
   }
 }
 
